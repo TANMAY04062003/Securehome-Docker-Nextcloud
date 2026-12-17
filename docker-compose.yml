@@ -1,0 +1,26 @@
+services:
+  securehome-backend:
+    build: .
+    container_name: securehome-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /app/database/securehome.db
+    ports:
+      - "5000:5000"
+    volumes:
+      - securehome_database:/app/database
+    networks:
+      - securehome_internal
+      - nextcloud_network
+
+volumes:
+  securehome_database:
+
+networks:
+  securehome_internal:
+    driver: bridge
+  nextcloud_network:
+    external: true
+    name: ${NEXTCLOUD_DOCKER_NETWORK:-nextcloud_default}
